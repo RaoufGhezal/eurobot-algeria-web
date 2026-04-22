@@ -1,0 +1,103 @@
+.glow-blob {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.glow-blob-1 {
+  width: 600px;
+  height: 600px;
+  background: rgba(59, 130, 246, 0.2);
+  top: 50%;
+  right: -200px;
+  transform: translateY(-50%);
+  z-index: 0;
+}
+
+.glow-blob-2 {
+  width: 400px;
+  height: 400px;
+  background: rgba(59, 130, 246, 0.14);
+  top: 100px;
+  left: -100px;
+  z-index: 0;
+}
+/* HTML: <div class="loader"></div> */
+.loader {
+  --s: 64px;
+  --c: #60a5fa; /* main blue */
+  --fade: #60a5fa00;
+
+  width: var(--s);
+  aspect-ratio: 2;
+
+  background:
+    radial-gradient(farthest-side at bottom, var(--c) 90%, var(--fade)) 0
+      calc(50% - var(--s) / 16),
+    radial-gradient(farthest-side at top, var(--c) 90%, var(--fade)) 0
+      calc(50% + var(--s) / 16),
+    radial-gradient(farthest-side at bottom, var(--c) 90%, var(--fade)) 50%
+      calc(50% - var(--s) / 16),
+    radial-gradient(farthest-side at top, var(--c) 90%, var(--fade)) 50%
+      calc(50% + var(--s) / 16),
+    radial-gradient(farthest-side at bottom, var(--c) 90%, var(--fade)) 100%
+      calc(50% - var(--s) / 16),
+    radial-gradient(farthest-side at top, var(--c) 90%, var(--fade)) 100%
+      calc(50% + var(--s) / 16);
+
+  background-size: 25% 25%;
+  background-repeat: no-repeat;
+  animation: loader-bounce 1s infinite linear;
+
+  filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.18));
+}
+
+@keyframes loader-bounce {
+  16.67% {
+    background-position:
+      0 0,
+      0 100%,
+      50% calc(50% - var(--s) / 8),
+      50% calc(50% + var(--s) / 16),
+      100% calc(50% - var(--s) / 16),
+      100% calc(50% + var(--s) / 16);
+  }
+  33.33% {
+    background-position:
+      0 0,
+      0 100%,
+      50% 0,
+      50% 100%,
+      100% calc(50% - var(--s) / 16),
+      100% calc(50% + var(--s) / 16);
+  }
+  50% {
+    background-position:
+      0 0,
+      0 100%,
+      50% 0,
+      50% 100%,
+      100% 0,
+      100% 100%;
+  }
+  66.67% {
+    background-position:
+      0 calc(50% - var(--s) / 16),
+      0 calc(50% + var(--s) / 16),
+      50% 0,
+      50% 100%,
+      100% 0,
+      100% 100%;
+  }
+  83.33% {
+    background-position:
+      0 calc(50% - var(--s) / 16),
+      0 calc(50% + var(--s) / 16),
+      50% calc(50% - var(--s) / 16),
+      50% calc(50% + var(--s) / 16),
+      100% 0,
+      100% 100%;
+  }
+}
